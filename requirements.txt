@@ -1,0 +1,6 @@
+psutil
+wmi
+pywin32
+scikit-learn
+pandas
+win11toast
