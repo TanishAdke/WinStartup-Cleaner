@@ -1,44 +1,44 @@
 # WinStartup-Cleaner
 
-A lightweight, set-and-forget Windows utility that automatically runs on boot to clear out temporary files, browser caches, and game launcher data.
+A lightweight, set-and-forget Windows utility that runs on boot to clear temporary files, browser caches, and game launcher web caches — then closes itself.
 
-## Why this exists
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?style=flat-square&logo=windows&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
-Windows has a habit of holding onto a lot of junk data over time. Things like system temp files, Windows update downloads, Chrome/Edge cache, and game launcher web caches (Steam, Epic) can silently eat up gigabytes of storage space.
+---
 
-While there are plenty of disk cleaning tools out there, most of them require manual intervention, have bloated UIs, or run heavy background services. I wanted something simple that just runs quickly in the background every time I turn on my computer, cleans what needs to be cleaned, and closes itself. 
+## Why This Exists
+
+Windows accumulates gigabytes of volatile data across system temp folders, Windows Update caches, Chrome/Edge caches, and game launcher caches (Steam, Epic Games). Instead of a bloated disk cleaner running a heavy background service, `WinStartup-Cleaner` runs once at login, reports how much space it reclaimed, and exits.
 
 ## Features
 
-- **Automated Startup:** Automatically registers itself to the Windows registry to run once per boot. 
-- **Targeted Cleaning:** Safely clears standard temporary directories along with web caches for Google Chrome, Microsoft Edge, Steam, and Epic Games Launcher.
-- **Data Safe:** It specifically targets volatile caches. It will not touch your saved passwords, browsing history, or cookies.
-- **Native Notifications:** Sends a native Windows Action Center notification summarizing exactly how much space was freed up. If there was nothing to clean, it lets you know.
-- **Zero Dependencies:** Bundled as a standalone executable. No installation required.
+- **Automated Startup:** Self-registers in the Windows startup registry key to run once per boot.
+- **Targeted Cleaning:** Clears standard temp directories plus web caches for Google Chrome, Microsoft Edge, Steam, and Epic Games Launcher.
+- **Data Safe:** Only targets volatile caches — never touches saved passwords, browsing history, or cookies.
+- **Native Notifications:** Displays a Windows Action Center toast summarizing space freed.
+- **Graceful Skipping:** In-use or locked files are skipped without crashing.
+- **Standalone Build:** Ships as a PyInstaller executable (`dist/startup_cleaner.exe`).
 
-## How to use it
+## Usage
 
-1. Download the `startup_cleaner.exe` from the `dist` folder.
-2. Double click the executable. 
+1. Grab `startup_cleaner.exe` from the `dist` folder.
+2. Run it once — it cleans immediately, shows a notification, and adds itself to Windows startup.
 
-The first time you run it, it will clean your current temp files, show you a desktop notification with the results, and automatically add itself to your Windows startup registry. From then on, it will silently run in the background every time you boot your computer.
-
-If a file is currently in use or locked by the system, the script will gracefully skip it and continue cleaning the rest.
-
-## Build it yourself
-
-If you prefer to compile the executable yourself rather than using the provided one:
-
-1. Clone this repository.
-2. Open a terminal in the project directory.
-3. Run PyInstaller to build the project:
+## Building from Source
 
 ```bash
+pip install -r requirements.txt
 pyinstaller --noconsole --onefile startup_cleaner.py
 ```
 
-The new executable will be generated in the `dist` folder.
+The compiled executable is output to `dist/`.
 
-## Note on permissions
+## Note on Permissions
 
-The script is designed to run with standard user privileges to avoid annoying UAC popups every time you start your computer. Because of this, it might silently skip certain protected system folders (like `C:\Windows\Prefetch`) if it doesn't have the necessary admin rights. This is intentional and expected behavior.
+Runs with standard user privileges to avoid UAC prompts at login, so protected system folders (such as `C:\Windows\Prefetch`) may be skipped safely if admin rights aren't present.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
